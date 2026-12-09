@@ -1,0 +1,221 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\kushb\Desktop\New folder (2)> wsl
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ pwd
+/mnt/c/Users/kushb/Desktop/New folder (2)
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ ls
+ "1'.txt"   'New folder'
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ ls -l
+total 0
+-rwxrwxrwx 1 kushb kushb   0 Dec  9 09:31  "1'.txt"
+drwxrwxrwx 1 kushb kushb 512 Dec  9 09:41  'New folder'
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ ls-a
+ls-a: command not found
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ ls -a
+ .   ..   "1'.txt"   'New folder'
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ cd ~
+kushb@DESKTOP-JDICNM5:~$ cd "/mnt/c/Users/kushb/Desktop/New folder (2)"
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ ls
+ "1'.txt"   'New folder'
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ cd "New folder"
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/New folder$ cd ..
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ tree
+Command 'tree' not found, but can be installed with:
+sudo snap install tree
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ mkdir Linux_Practice
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ cd "Linux_Practice"
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ mkdir Documents Images Projects
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ ls
+Documents  Images  Projects
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ touch student.txt employee.txt notes.txt data.txt report.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ ls
+Documents  Images  Projects  data.txt  employee.txt  notes.txt  report.txt  student.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ mv student.txt student_data.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ ls
+Documents  Images  Projects  data.txt  employee.txt  notes.txt  report.txt  student_data.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ mv report.txt
+mv: missing destination file operand after 'report.txt'
+Try 'mv --help' for more information.
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ mv --help
+Usage: mv [OPTION]... [-T] SOURCE DEST
+  or:  mv [OPTION]... SOURCE... DIRECTORY
+  or:  mv [OPTION]... -t DIRECTORY SOURCE...
+Rename SOURCE to DEST, or move SOURCE(s) to DIRECTORY.
+
+Mandatory arguments to long options are mandatory for short options too.
+      --backup[=CONTROL]       make a backup of each existing destination file
+  -b                           like --backup but does not accept an argument
+      --debug                  explain how a file is copied.  Implies -v
+      --exchange               exchange source and destination
+  -f, --force                  do not prompt before overwriting
+  -i, --interactive            prompt before overwrite
+  -n, --no-clobber             do not overwrite an existing file
+If you specify more than one of -i, -f, -n, only the final one takes effect.
+      --no-copy                do not copy if renaming fails
+      --strip-trailing-slashes  remove any trailing slashes from each SOURCE
+                                 argument
+  -S, --suffix=SUFFIX          override the usual backup suffix
+  -t, --target-directory=DIRECTORY  move all SOURCE arguments into DIRECTORY
+  -T, --no-target-directory    treat DEST as a normal file
+      --update[=UPDATE]        control which existing files are updated;
+                                 UPDATE={all,none,none-fail,older(default)}
+  -u                           equivalent to --update[=older].  See below
+  -v, --verbose                explain what is being done
+  -Z, --context                set SELinux security context of destination
+                                 file to default type
+      --help        display this help and exit
+      --version     output version information and exit
+
+UPDATE controls which existing files in the destination are replaced.
+'all' is the default operation when an --update option is not specified,
+and results in all existing files in the destination being replaced.
+'none' is like the --no-clobber option, in that no files in the
+destination are replaced, and skipped files do not induce a failure.
+'none-fail' also ensures no files are replaced in the destination,
+but any skipped files are diagnosed and induce a failure.
+'older' is the default operation when --update is specified, and results
+in files being replaced if they're older than the corresponding source file.
+
+The backup suffix is '~', unless set with --suffix or SIMPLE_BACKUP_SUFFIX.
+The version control method may be selected via the --backup option or through
+the VERSION_CONTROL environment variable.  Here are the values:
+
+  none, off       never make backups (even if --backup is given)
+  numbered, t     make numbered backups
+  existing, nil   numbered if numbered backups exist, simple otherwise
+  simple, never   always make simple backups
+
+GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
+Report any translation bugs to <https://translationproject.org/team/>
+Full documentation <https://www.gnu.org/software/coreutils/mv>
+or available locally via: info '(coreutils) mv invocation'
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ rm data.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ ls
+Documents  Images  Projects  employee.txt  notes.txt  report.txt  student_data.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ rm Projects
+rm: cannot remove 'Projects': Is a directory
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ rm "Projects"
+rm: cannot remove 'Projects': Is a directory
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ rmdir Projects
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ ls
+Documents  Images  employee.txt  notes.txt  report.txt  student_data.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ mkdir -p directory1/directory2/directory3
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ tree
+Command 'tree' not found, but can be installed with:
+sudo snap install tree
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ cat > notes.txt
+^C
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ cat motes.txt
+cat: motes.txt: No such file or directory
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ ls
+Documents  Images  directory1  employee.txt  notes.txt  report.txt  student_data.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ cat >notes.txt
+^C
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ cat > notes.txt hello world
+cat: hello: No such file or directory
+cat: world: No such file or directory
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ cat "notes.txt"
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ less notes.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ less notes.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ head notes.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ head system.sh
+head: cannot open 'system.sh' for reading: No such file or directory
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ ls
+Documents  Images  directory1  employee.txt  notes.txt  report.txt  student_data.txt
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)/Linux_Practice$ cd ..
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ ls
+ "1'.txt"   Linux_Practice   'New folder'   system.sh
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ head system.sh
+#!/bin/bash
+
+echo "===== System Information ====="
+
+echo "Username: $(whoami)"
+echo "Hostname: $(hostname)"
+echo "Date: $(date)"
+echo "Current Directory: $(pwd)"
+
+echo "===== Memory Usage ====="
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ head -n 5 system.sh
+#!/bin/bash
+
+echo "===== System Information ====="
+
+echo "Username: $(whoami)"
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ tail -n 5 system.sh
+echo "===== Disk Usage ====="
+df -h
+
+echo "===== System Uptime ====="
+uptimekushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ wc system.sh
+ 16  39 280 system.sh
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ man
+What manual page do you want?
+For example, try 'man man'.
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ man system.sh
+No manual entry for system.sh
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$ help
+GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)
+These shell commands are defined internally.  Type `help' to see this list.
+Type `help name' to find out more about the function `name'.
+Use `info bash' to find out more about the shell in general.
+Use `man -k' or `info' to find out more about commands not in this list.
+
+A star (*) next to a name means that the command is disabled.
+
+ ! PIPELINE                                                        history [-c] [-d offset] [n] or history -anrw [filename] or hi>
+ job_spec [&]                                                      if COMMANDS; then COMMANDS; [ elif COMMANDS; then COMMANDS; ].>
+ (( expression ))                                                  jobs [-lnprs] [jobspec ...] or jobs -x command [args]
+ . [-p path] filename [arguments]                                  kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or >
+ :                                                                 let arg [arg ...]
+ [ arg... ]                                                        local [option] name[=value] ...
+ [[ expression ]]                                                  logout [n]
+ alias [-p] [name[=value] ... ]                                    mapfile [-d delim] [-n count] [-O origin] [-s count] [-t] [-u >
+ bg [job_spec ...]                                                 popd [-n] [+N | -N]
+ bind [-lpsvPSVX] [-m keymap] [-f filename] [-q name] [-u name] >  printf [-v var] format [arguments]
+ break [n]                                                         pushd [-n] [+N | -N | dir]
+ builtin [shell-builtin [arg ...]]                                 pwd [-LP]
+ caller [expr]                                                     read [-Eers] [-a array] [-d delim] [-i text] [-n nchars] [-N n>
+ case WORD in [PATTERN [| PATTERN]...) COMMANDS ;;]... esac        readarray [-d delim] [-n count] [-O origin] [-s count] [-t] [->
+ cd [-L|[-P [-e]]] [-@] [dir]                                      readonly [-aAf] [name[=value] ...] or readonly -p
+ command [-pVv] command [arg ...]                                  return [n]
+ compgen [-V varname] [-abcdefgjksuv] [-o option] [-A action] [->  select NAME [in WORDS ... ;] do COMMANDS; done
+ complete [-abcdefgjksuv] [-pr] [-DEI] [-o option] [-A action] [>  set [-abefhkmnptuvxBCEHPT] [-o option-name] [--] [-] [arg ...]
+ compopt [-o|+o option] [-DEI] [name ...]                          shift [n]
+ continue [n]                                                      shopt [-pqsu] [-o] [optname ...]
+ coproc [NAME] command [redirections]                              source [-p path] filename [arguments]
+ declare [-aAfFgiIlnrtux] [name[=value] ...] or declare -p [-aAf>  suspend [-f]
+ dirs [-clpv] [+N] [-N]                                            test [expr]
+ disown [-h] [-ar] [jobspec ... | pid ...]                         time [-p] pipeline
+ echo [-neE] [arg ...]                                             times
+ enable [-a] [-dnps] [-f filename] [name ...]                      trap [-Plp] [[action] signal_spec ...]
+ eval [arg ...]                                                    true
+ exec [-cl] [-a name] [command [argument ...]] [redirection ...>   type [-afptP] name [name ...]
+ exit [n]                                                          typeset [-aAfFgiIlnrtux] name[=value] ... or typeset -p [-aAfF>
+ export [-fn] [name[=value] ...] or export -p [-f]                 ulimit [-SHabcdefiklmnpqrstuvxPRT] [limit]
+ false                                                             umask [-p] [-S] [mode]
+ fc [-e ename] [-lnr] [first] [last] or fc -s [pat=rep] [command>  unalias [-a] name [name ...]
+ fg [job_spec]                                                     unset [-f] [-v] [-n] [name ...]
+ for NAME [in WORDS ... ] ; do COMMANDS; done                      until COMMANDS; do COMMANDS-2; done
+ for (( exp1; exp2; exp3 )); do COMMANDS; done                     variables - Names and meanings of some shell variables
+ function name { COMMANDS ; } or name () { COMMANDS ; }            wait [-fn] [-p var] [id ...]
+ getopts optstring name [arg ...]                                  while COMMANDS; do COMMANDS-2; done
+ hash [-lr] [-p pathname] [-dt] [name ...]                         { COMMANDS ; }
+ help [-dms] [pattern ...]
+kushb@DESKTOP-JDICNM5:/mnt/c/Users/kushb/Desktop/New folder (2)$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
